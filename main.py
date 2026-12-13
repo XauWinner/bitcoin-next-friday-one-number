@@ -10,7 +10,7 @@ def guard(line: str) -> str:
     if not line or not line.strip():
         raise ValueError("entry line is empty or only whitespace")
     if "\n" in line or "\r" in line:
-        raise ValueError("entry line must be a single line without newline characters")
+        raise ValueError("entry line must stay a single line: newline characters are not allowed")
     if len(line) > 160:
         raise ValueError(f"entry line is {len(line)} characters, over the 160-character gate")
     line.encode("utf-8")  # raises if not encodable as UTF-8
